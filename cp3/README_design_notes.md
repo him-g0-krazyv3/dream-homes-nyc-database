@@ -3,19 +3,11 @@
 ## Files
 | File | What it is |
 |---|---|
-| `dream_homes_erd.png` / `.pdf` | Crow's foot ERD, in the same layout as the professor's University schema diagram (M1 slide 46): table name in a gray header, then column, PostgreSQL type, and PK / FK / N flags. The PDF zooms without blurring. |
 | `dream_homes_schema.sql` | Full DDL: 40 tables, PKs, FKs, NOT NULL, UNIQUE, CHECKs, 12 trigger functions, 4 reporting views, and seed rows for the sale and lease stages. It drops and recreates everything, so you can run it again. |
 | `dream_homes_test_data.sql` | A small sample data set. Each trigger also gets a bad insert that should fail, and the script prints `OK (blocked)` when it does. |
 | `3NF_functional_dependencies.md` | Functional dependencies for every table, showing why each is in 3NF. |
 | `lucidchart_import.csv` | Ready to import into Lucidchart (steps below). It flags only single-column UNIQUEs. Composite UNIQUEs such as (street_address, unit_number, zip_code) are left unflagged, because Lucidchart would otherwise show every column in them as unique on its own. |
-| `lucidchart_import_query.sql` | The query that produced the CSV. Run it again after any schema change. |
 
-Tested on PostgreSQL 16. Both scripts run with no errors, and every bad insert is blocked as expected.
-
-## How to read the ERD
-- `||` on a line means exactly one, `|o` means zero or one, and `o<` (circle plus crow's foot) means zero or many.
-- **N** marks a nullable column, the same as on the professor's slide. A column without N is NOT NULL.
-- The tables are grouped into areas A–G, matching the sections of schema.sql.
 
 ## How requirements map to tables
 | Req | Tables |
@@ -63,20 +55,6 @@ Tested on PostgreSQL 16. Both scripts run with no errors, and every bad insert i
 11. **Office credit:** listing.office_id and agent_commission.office_id are copied from the agent's office when the row is created, so reports stay correct after an agent changes offices.
 12. sale_stage rows may only use sale stages, and lease_stage rows only lease stages.
 
-## Design guesses (check with the team)
-- Agents are paid by commission only. Only non-agent staff have salaries.
-- The P&L counts agency-paid marketing and prep costs as expenses, and salaries as 1/12 of annual salary per month.
-- avg_commute_minutes means the average commute to Midtown Manhattan.
-- School grade levels are numbers, with -1 for Pre-K and 0 for K.
-- Rental policies are stored per listing rather than per building.
-
-## Importing into Lucidchart
-1. In Lucidchart, create a blank document and open **File → Import Data**. Choose **Entity Relationship (ERD)**, then **Import from SQL Database**.
-2. Choose **PostgreSQL**. Lucidchart shows a query (it's the same as `lucidchart_import_query.sql`). You can skip running it, because the result is already in `lucidchart_import.csv`.
-3. Upload `lucidchart_import.csv`, or paste its contents, then click **Import**.
-4. Drag the tables from the left panel onto the canvas, and Lucidchart draws the crow's foot relationships. You can use the PNG as a layout guide.
-
-If you change the schema, run `lucidchart_import_query.sql` in pgAdmin on your database, export the result as CSV **without the header row**, and import it again.
 
 ## Changes after the review (v2)
 - **Office credit that keeps its history.** Added listing.office_id (the listing office, which is credited with the sale or lease) and agent_commission.office_id (the office credited with each commission). Both are filled by trigger H11. Reports 24 and 26 now use these columns instead of the agent's current office.
@@ -84,7 +62,3 @@ If you change the schema, run `lucidchart_import_query.sql` in pgAdmin on your d
 - **Clearer employee columns.** employee_type was renamed job_category, and employment_status was renamed employment_type (full-time/part-time). Active/terminated stays derived from termination_date.
 - **Agent licenses** are now unique per state: (license_state, license_number).
 - **Property address uniqueness** now also covers houses with no unit number, using a unique index on COALESCE(unit_number, '').
-- **Office manager cycle** is explained in a comment in schema.sql, including the load order.
-- **Lucidchart CSV fixed.** The first review's "individually UNIQUE" problems came from the old CSV. In the SQL they were already composite constraints.
-- Already in v1 (no change needed): the double-booking trigger, "exactly one parent" CHECKs on document, feedback and commission, end > start, min ≤ max, and the positive or non-negative amount checks.
-- Left out on purpose, as optional extras: salary history, lead follow-up history, POI distances, a separate open_house table, and building-level policies.
