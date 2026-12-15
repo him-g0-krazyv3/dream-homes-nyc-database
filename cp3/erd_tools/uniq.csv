@@ -1,0 +1,9 @@
+office,office_name
+office,manager_employee_id
+employee,email
+lead_source,source_name
+client,email
+hoa,hoa_name
+amenity,amenity_name
+sale_transaction,offer_id
+lease,previous_lease_id
