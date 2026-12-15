@@ -1,0 +1,12 @@
+"client","pick","listing_id","property_type","bedrooms","neighborhood_name","list_price","match_score"
+"Carlos R.",1,304,"townhouse",4,"Downtown Jersey City",1076000,95
+"Carlos R.",2,303,"townhouse",3,"Downtown Jersey City",1058000,92
+"Ethan L.",1,312,"condo",1,"Downtown Jersey City",604000,88
+"Ethan L.",2,295,"co-op",2,"Midtown East",541000,57
+"Ethan L.",3,274,"co-op",2,"Prospect Lefferts Gardens",620000,56
+"David C.",1,310,"multi-family",5,"Journal Square",822000,106
+"David C.",2,313,"condo",2,"Journal Square",755000,80
+"David C.",3,314,"condo",2,"Hoboken",902000,76
+"Carlos N.",1,310,"multi-family",5,"Journal Square",822000,81
+"Carlos N.",2,304,"townhouse",4,"Downtown Jersey City",1076000,81
+"Carlos N.",3,303,"townhouse",3,"Downtown Jersey City",1058000,81

@@ -1,0 +1,12 @@
+"neighborhood_name","sales","median_dom","p90_dom","avg_sale_to_list_pct","vs_company_median"
+"Bedford-Stuyvesant",5,160,171,101.4,39
+"Crown Heights",5,152,153,98.5,31
+"Park Slope",10,138,158,98.3,17
+"Midtown East",10,136.5,181,97.7,15.5
+"Gramercy Park",6,136,163,101.2,15
+"Flushing",11,132,158,99.4,11
+"Upper East Side",15,130,149,99.8,9
+"Gravesend",5,128,144,97.7,7
+"Upper West Side",15,124,162,99,3
+"Journal Square",5,122,156,99.2,1
+"Bay Ridge",6,119.5,153,100.2,-1.5

@@ -1,0 +1,22 @@
+"yield_rank","neighborhood_name","sales","leases","sale_price_per_sqft","yearly_rent_per_sqft","gross_yield_pct"
+1,"Washington Heights",1,3,257,40.25,15.68
+2,"Williamsbridge",1,3,229,26.02,11.38
+3,"Pelham Parkway",2,2,333,31.88,9.58
+4,"Bushwick",1,2,530,47.81,9.02
+5,"Chelsea",4,3,1483,108.9,7.34
+6,"Soundview",3,1,403,28.6,7.1
+7,"Midtown East",10,3,1050,73.21,6.97
+8,"West Village",2,1,1355,92.87,6.85
+9,"Bedford-Stuyvesant",5,1,811,53.03,6.54
+10,"Downtown Jersey City",4,2,615,39.73,6.46
+11,"Central Harlem",3,3,698,43.73,6.26
+12,"Bay Ridge",6,4,570,34.95,6.13
+13,"Richmond Hill",2,1,444,27.19,6.12
+14,"Downtown Stamford",1,4,989,49.15,4.97
+15,"Crown Heights",5,2,1014,45.06,4.44
+16,"Flatbush",3,1,619,23.58,3.81
+17,"Greenwich Village",2,3,2924,91.77,3.14
+18,"Williamsburg",3,4,2058,60.38,2.93
+19,"Bensonhurst",3,2,818,23.99,2.93
+20,"Borough Park",4,4,1301,32.59,2.51
+21,"Upper East Side",15,2,4385,74.1,1.69

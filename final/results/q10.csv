@@ -1,0 +1,6 @@
+"credit_band","income_test","decided","approved","approval_pct","avg_rent_pct_of_income"
+"1. 740+","income 40x rent or more",48,48,100,20.4
+"2. 680-739","income 40x rent or more",19,19,100,19.6
+"3. 620-679","income 40x rent or more",4,4,100,18.5
+"3. 620-679","income under 40x rent",14,0,0,37.8
+"4. under 620","income under 40x rent",22,0,0,39.5
